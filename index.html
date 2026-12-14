@@ -3,18 +3,112 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="PC Keep it Cool: PC cleaning, cooling and airflow, coming soon. A Stuart Burns and Kaan Ibrahim company.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <title>PC Keep it Cool</title>
 </head>
 <body>
- 
-  <header><h1><a id="header-link" href="https://pc-keepitcool.github.io/pckeepitcool/">PC Keep it Cool</a></h1></header>
+
+  <header>
+    <div class="wrap">
+      <h1>
+        <a id="header-link" href="https://pc-keepitcool.github.io/pckeepitcool/">
+          <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="16" cy="16" r="14.5" fill="none" stroke="#13243a" stroke-width="3"/>
+            <g fill="#1f9fb6">
+              <path d="M16 16 C14 10 15 6 19 5 C20 9 19 13 16 16Z"/>
+              <path d="M16 16 C22 14 26 15 27 19 C23 20 19 19 16 16Z"/>
+              <path d="M16 16 C18 22 17 26 13 27 C12 23 13 19 16 16Z"/>
+              <path d="M16 16 C10 18 6 17 5 13 C9 12 13 13 16 16Z"/>
+            </g>
+            <circle cx="16" cy="16" r="2.2" fill="#13243a"/>
+          </svg>
+          PC Keep it Cool
+        </a>
+      </h1>
+    </div>
+  </header>
 
   <main>
-   <h2>Coming soon. A Stuart Burns and Kaan Ibrahim company</h2>
+    <section class="wrap hero">
+      <div>
+        <h2>Your PC should run cool and quiet.</h2>
+        <p>We clean out the dust, refresh the thermal paste and sort the airflow, so your computer stops roaring and starts performing.</p>
+        <p class="status">Coming soon. A Stuart Burns and Kaan Ibrahim company</p>
+      </div>
+
+      <div class="readout" aria-label="Example CPU temperature dropping after a clean">
+        <span class="temp" id="temp" aria-hidden="true">54<sup>°C</sup></span>
+        <div class="gauge" aria-hidden="true"><span class="needle" id="needle"></span></div>
+        <p class="readout-label">CPU temperature, after we've been in</p>
+      </div>
+    </section>
+
+    <section class="services">
+      <div class="wrap">
+        <h3>What we'll take care of</h3>
+        <ul class="service-list">
+          <li>
+            <h4>Dust clean-out</h4>
+            <p>Fans, filters, heatsinks and the graphics card, cleared of the fluff that traps heat.</p>
+          </li>
+          <li>
+            <h4>Fresh thermal paste</h4>
+            <p>Old, dried-out paste replaced so heat moves from the chip to the cooler properly.</p>
+          </li>
+          <li>
+            <h4>Airflow and fan tuning</h4>
+            <p>Fans pointed the right way, cables tidied and fan curves set for quiet running.</p>
+          </li>
+          <li>
+            <h4>Cooler upgrades</h4>
+            <p>Advice and fitting when your current cooler isn't up to the job any more.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
   </main>
- 
-<footer>&copy; Copyright Kaan Ibrahim 2026</footer>
- 
+
+  <footer>
+    <div class="wrap">&copy; Copyright Kaan Ibrahim 2026</div>
+  </footer>
+
+  <script>
+    // One load moment: the readout cools from hot to cool.
+    (function () {
+      var el = document.getElementById('temp');
+      var needle = document.getElementById('needle');
+      var from = 94, to = 54, lo = 30, hi = 100;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function colourFor(t) {
+        if (t >= 80) return '#e8582b';
+        if (t >= 66) return '#f2a23a';
+        return '#1f9fb6';
+      }
+      function render(t) {
+        el.firstChild.nodeValue = Math.round(t);
+        el.style.color = colourFor(t);
+        needle.style.left = ((t - lo) / (hi - lo) * 100) + '%';
+      }
+
+      if (reduce) { render(to); return; }
+
+      render(from);
+      var start = null, dur = 2200, delay = 500;
+      function step(ts) {
+        if (start === null) start = ts;
+        var p = Math.min(Math.max((ts - start - delay) / dur, 0), 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        render(from + (to - from) * eased);
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    })();
+  </script>
+
 </body>
 </html>

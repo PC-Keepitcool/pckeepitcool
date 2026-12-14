@@ -1,0 +1,240 @@
+/* PC Keep it Cool — styles */
+
+:root {
+  --frost: #eef4f7;
+  --ice: #d7e8ee;
+  --ink: #13243a;
+  --ink-soft: #4a5b70;
+  --coolant: #1f9fb6;
+  --heat: #e8582b;
+  --warm: #f2a23a;
+
+  --display: "Archivo", system-ui, sans-serif;
+  --body: "Archivo", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--frost);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--coolant);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Header */
+
+header {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--ice);
+}
+
+header h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-stretch: 125%;
+  font-weight: 800;
+  font-size: 1.125rem;
+  letter-spacing: -0.01em;
+}
+
+#header-link {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.mark {
+  width: 1.6rem;
+  height: 1.6rem;
+  flex: none;
+}
+
+/* Hero */
+
+main { flex: 1; }
+
+.hero {
+  padding-top: clamp(3rem, 9vw, 7rem);
+  padding-bottom: clamp(3rem, 7vw, 5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: end;
+}
+
+.hero h2 {
+  margin: 0 0 1.5rem;
+  font-family: var(--display);
+  font-stretch: 125%;
+  font-weight: 800;
+  font-size: clamp(2.5rem, 7vw, 5.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  max-width: 12ch;
+}
+
+.hero p {
+  margin: 0 0 1rem;
+  max-width: 34rem;
+  font-size: 1.1875rem;
+  color: var(--ink-soft);
+}
+
+.hero .status {
+  margin-top: 1.75rem;
+  padding-left: 1rem;
+  border-left: 4px solid var(--coolant);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+/* Temperature readout: the one memorable thing */
+
+.readout {
+  text-align: right;
+  font-family: var(--display);
+}
+
+.temp {
+  display: block;
+  font-stretch: 62.5%;
+  font-weight: 900;
+  font-size: clamp(6rem, 20vw, 13rem);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--coolant);
+  transition: color 0.2s linear;
+}
+
+.temp sup {
+  font-size: 0.35em;
+  vertical-align: 1.6em;
+  margin-left: 0.04em;
+  letter-spacing: 0;
+}
+
+.gauge {
+  position: relative;
+  height: 0.6rem;
+  margin: 1.25rem 0 0.6rem auto;
+  width: min(100%, 22rem);
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--coolant), var(--warm) 65%, var(--heat));
+}
+
+.needle {
+  position: absolute;
+  top: 50%;
+  left: 35%;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: -0.55rem 0 0 -0.55rem;
+  border-radius: 50%;
+  background: var(--frost);
+  border: 3px solid var(--ink);
+}
+
+.readout-label {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+/* Services */
+
+.services {
+  padding-top: clamp(3rem, 7vw, 5rem);
+  padding-bottom: clamp(3rem, 7vw, 5rem);
+  background: var(--ink);
+  color: var(--frost);
+}
+
+.services h3 {
+  margin: 0 0 2.5rem;
+  font-family: var(--display);
+  font-stretch: 125%;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: -0.02em;
+}
+
+.service-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 2.5rem 3rem;
+}
+
+.service-list li {
+  border-top: 3px solid var(--coolant);
+  padding-top: 1rem;
+}
+
+.service-list h4 {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.service-list p {
+  margin: 0;
+  color: #b9cad6;
+  max-width: 32ch;
+}
+
+/* Footer */
+
+footer {
+  padding: 1.75rem 0;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  border-top: 1px solid var(--ice);
+}
+
+/* Responsive */
+
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+  .readout {
+    text-align: left;
+    order: -1;
+  }
+  .gauge { margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .temp { transition: none; }
+}
